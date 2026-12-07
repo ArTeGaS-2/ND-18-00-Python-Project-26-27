@@ -1,4 +1,4 @@
-from order import Order
+from PizzaShop.order import Order
 
 # Змінна що зберігає назву
 shop_name = "BEST DELIVERY AND SHOP PIZZA 228 BEST 1337"

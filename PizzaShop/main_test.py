@@ -1,4 +1,4 @@
-from order import Order
+from PizzaShop.order import Order
 
 first_order = Order()
 
