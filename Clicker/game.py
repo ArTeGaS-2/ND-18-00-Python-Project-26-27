@@ -1,7 +1,8 @@
 import pygame
 import sys
 import random
-import Clicker.settings as sett
+import settings as sett
+from pathlib import Path
 
 class Game:
     def __init__(self):
@@ -22,20 +23,22 @@ class Game:
     def load_image(self, path,              # Шлях
                    width_size, height_size, # Розмір
                    width_pos, height_pos):  # Позиція
+       
         # Завантаження за шляхом
-        self.img = pygame.image.load(path).convert_alpha()
+        img = pygame.image.load(path).convert_alpha()
         # Зміна розміру
-        self.img = pygame.transform.scale(self.img, (width_size, height_size))
+        img = pygame.transform.scale(img, (width_size, height_size))
         # Розміщення
-        self.rect = self.img.get_rect(center=(width_pos, height_pos))
+        rect = img.get_rect(center=(width_pos / 2, height_pos / 2))
+        return img, rect
 
-    def event_handler(self):
+    def event_handler(self, click_button_image_rect):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sett.running = False
 
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if button_rect.collidepoint(event.pos):
+                if click_button_image_rect.collidepoint(event.pos):
                     sett.clicks += 1
                     #button_pos_x = random.randint(0, WIDTH)
                     #button_pos_y = random.randint(0, HEIGHT)
